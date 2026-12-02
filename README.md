@@ -1,96 +1,126 @@
-# Student Performance Factors Analysis
+# Economic Development and Obesity
 
-## Problem / Research Question
+**A global cross-country and regional analysis from 1990 to 2024**
 
-**To what extent do study habits, attendance, and sleep patterns influence student exam performance, and which factors are most predictive of final exam scores?**
+**Course:** CISC7204 Data Science and Data Visualization, Class B, Team 04
 
-Understanding the drivers of academic performance can help students, educators, and policymakers design more effective learning interventions. This project quantifies the relative importance of several commonly cited factors and identifies which have the strongest association with exam outcomes.
+**Author:** HUANG LINJIE
 
-## Dataset Source and Usage Permissions
+**Project status:** Ongoing. The core descriptive and correlation analysis is complete; fixed-effects and additional sensitivity analyses are planned for the final semester-project stage.
 
-The dataset (`data/student_performance.csv`) is a **synthetic dataset of 1,000 students** generated for educational purposes using a pre-specified data-generating process. It contains no real personal information.
+## Problem and research question
 
-| Column | Type | Description |
-|---|---|---|
-| `student_id` | string | Anonymous student identifier (S0001–S1000) |
-| `hours_studied` | float | Self-reported weekly study hours (0–12) |
-| `attendance_pct` | float | Attendance rate (40–100 %) |
-| `sleep_hours` | float | Average nightly sleep (4–10 hours) |
-| `previous_scores` | float | Average score in prior assessments (30–100) |
-| `extracurricular` | binary | Participation in extracurricular activities (0 = No, 1 = Yes) |
-| `parental_education` | categorical | Highest parental education level |
-| `exam_score` | float | Final exam score (20–100) |
+How has the relationship between GDP per capita and adult obesity prevalence across countries changed from 1990 to 2024, and how does this relationship vary across world regions?
 
-**Usage rights:** The synthetic dataset is free to use, modify, and distribute for educational and non-commercial purposes. No personal data was collected from real individuals.
+GDP per capita is used as an operational indicator of economic development, not as a complete measure of social or institutional development. Adult obesity means BMI greater than or equal to 30 kg/m² among adults aged 18 or above. This observational study investigates associations and does not claim that national income causes obesity.
 
-## Methods and Tools Used
+## Dataset source and usage permissions
 
-- **Language:** Python 3.12
-- **Libraries:**
-  - `pandas` – data loading, cleaning, and summary statistics
-  - `numpy` – synthetic data generation and numerical computations
-  - `matplotlib` and `seaborn` – data visualisation
-- **Analytical methods:**
-  - Descriptive statistics and exploratory data analysis (EDA)
-  - Pearson correlation analysis (heatmap)
-  - Bivariate scatter plots with a quadratic trend line
-  - Group-wise means (ANOVA-style comparison across parental education levels)
+The archived input file is `data/obesity_vs_gdp.csv`. It is the public chart export from [Our World in Data: Share of adults who are obese vs. GDP per capita](https://ourworldindata.org/grapher/obesity-vs-gdp), downloaded on **2 December 2026**. The export contains country names, ISO codes, years, both indicators, and OWID world regions. No personal identifiers or restricted records are included.
 
-## Key Findings
+- **Adult obesity prevalence:** World Health Organization, Global Health Observatory (2026), with minor processing by Our World in Data. The provider metadata identifies the licence as [CC BY-NC-SA 4.0](https://www.who.int/about/policies/publishing/copyright). This repository uses the aggregate data for non-commercial educational analysis with attribution.
+- **GDP per capita, PPP (constant 2021 international dollars):** Eurostat, OECD, IMF, and World Bank (2026), World Development Indicators, with minor processing by Our World in Data. The provider metadata identifies the licence as [CC BY 4.0](https://datacatalog.worldbank.org/search/dataset/0037712/World-Development-Indicators).
+- **Region labels and chart compilation:** Our World in Data. The original chart and source metadata are linked above and archived in `data/source_metadata.json`.
 
-1. **Prior academic performance is the strongest predictor** of exam score (Pearson *r* = 0.60), suggesting that consistent performance over time is highly stable.
-2. **Weekly study hours have a moderate-to-strong positive relationship** with exam performance (*r* = 0.53). The scatter plot shows a roughly linear upward trend — students who study more tend to score higher, with diminishing returns beyond ~10 hours/week.
-3. **Sleep hours show a weak positive correlation** (*r* = 0.27), consistent with the expected small inverted-U shape (too little or too much sleep is suboptimal).
-4. **Attendance rate has only a weak linear association** with exam score in this synthetic dataset (*r* = 0.14), indicating that attendance alone may not be sufficient to predict outcomes.
-5. **Parental education level shows a small gradient**: students whose parents hold a doctorate average ~5 points higher than those whose parents' highest level is high school.
+The relevant provider licences and attribution requirements remain with the reused data. Redistribution for commercial purposes is outside the intended use of this educational project.
 
-### Visualisations
+## Methods and tools
 
-| Figure | File |
-|---|---|
-| Correlation heatmap of numeric factors | `visualizations/correlation_heatmap.png` |
-| Exam score vs. weekly study hours (coloured by attendance) | `visualizations/score_vs_hours_studied.png` |
+The analysis uses Python, pandas, NumPy, SciPy, Matplotlib, and Seaborn to:
 
-## One Limitation
+1. retain observations from 1990 to 2024 with valid country codes, named OWID regions, and paired non-missing indicators;
+2. validate required columns, numeric ranges, and country-year uniqueness;
+3. calculate annual Pearson correlations using raw GDP and log10-transformed GDP, plus Spearman rank correlations;
+4. compare the 2024 cross-country relationship across six OWID regions;
+5. calculate unweighted regional medians for 1990 and 2024 and changes in percentage points; and
+6. save the cleaned data, statistical tables, summary JSON, and three labelled visualisations.
 
-Because the dataset is **synthetic and generated from a known linear-plus-noise model**, the observed correlations reflect the true underlying parameters rather than real-world complexity. In a real student population, confounders such as socioeconomic status, mental health, and teaching quality would likely modify these relationships. The results should therefore be interpreted as illustrative rather than causal or generalisable.
+The annual analysis uses available paired observations rather than a balanced panel. The number of countries ranges from 182 to 188 per year.
 
-## Instructions for Running the Analysis
+## Key findings
+
+### 1. GDP and obesity are positively associated, but the relationship is moderate
+
+In 2024, 186 countries had paired observations. Pearson's correlation between obesity prevalence and raw GDP per capita was **0.204**. Using log10 GDP increased the correlation to **0.381**, while Spearman's rank correlation was **0.428**. Higher-income countries therefore tend to have higher adult obesity prevalence, but GDP alone leaves substantial variation unexplained.
+
+![Scatter plot of GDP per capita and adult obesity prevalence in 2024](visualizations/gdp_obesity_2024.svg)
+
+### 2. The strength of the cross-country association weakened over time
+
+Pearson's log-GDP correlation was **0.418 in 1990** and **0.381 in 2024**, after reaching **0.449 in 2005**. Spearman's rank correlation declined more clearly, from **0.630 in 1990** to **0.428 in 2024**. These changes describe cross-country associations in each year, not within-country causal effects.
+
+![Annual GDP and obesity correlations from 1990 to 2024](visualizations/annual_correlation_1990_2024.svg)
+
+### 3. Regional differences remain substantial
+
+The unweighted median adult obesity prevalence in 2024 was highest in **Oceania (41.62%)**, followed by **North America (34.92%)**, **South America (30.77%)**, **Europe (25.05%)**, **Asia (21.99%)**, and **Africa (12.03%)**. Every region's median was higher than in 1990. North America and South America recorded the largest median increases, approximately **23.66** and **22.29 percentage points** respectively.
+
+![Regional median adult obesity in 1990 and 2024](visualizations/regional_obesity_1990_2024.svg)
+
+## Limitations
+
+- The observational, country-level design cannot establish causation or describe individual-level risk. This is an ecological limitation.
+- GDP per capita does not capture income distribution, food environments, urbanisation, healthcare, culture, or other social determinants of obesity.
+- Regional medians are unweighted, so small and large countries contribute equally. Oceania's results are strongly influenced by Pacific island countries.
+- The available-country sample changes slightly across years, which can affect comparisons. A balanced-panel sensitivity check remains necessary.
+- WHO prevalence estimates are modelled and harmonised; measurement quality and underlying survey availability can vary by country and year.
+
+## Repository structure
+
+```text
+data-science-project/
+├── README.md
+├── requirements.txt
+├── data/
+│   ├── obesity_vs_gdp.csv
+│   └── source_metadata.json
+├── notebooks/
+│   └── analysis.py
+├── outputs/                 # Created by running the analysis
+└── visualizations/
+    ├── gdp_obesity_2024.svg
+    ├── annual_correlation_1990_2024.svg
+    └── regional_obesity_1990_2024.svg
+```
+
+## Instructions for running the analysis
 
 ### Prerequisites
 
-- Python 3.9 or higher
-- `pip` package manager
-
-### Setup
+Use Python 3.10 or later and pip. Run all commands from the repository root.
 
 ```bash
-# 1. Clone or download this repository
-cd data-science-project
-
-# 2. (Recommended) Create a virtual environment
+# 1. Create and activate a virtual environment
 python -m venv .venv
-source .venv/bin/activate    # On Windows: .venv\Scripts\activate
+source .venv/bin/activate       # Windows: .venv\Scripts\activate
 
-# 3. Install dependencies
-pip install -r requirements.txt
-```
+# 2. Install the listed dependencies
+python -m pip install -r requirements.txt
 
-### Run
-
-```bash
-# Run the full analysis (regenerates the dataset and all figures)
+# 3. Reproduce the tables and visualisations from the archived CSV
 python notebooks/analysis.py
 ```
 
-### Expected output
+To obtain the source data again instead of using the archived file, run:
 
-- `data/student_performance.csv` — the dataset (1,000 rows)
-- `visualizations/correlation_heatmap.png`
-- `visualizations/score_vs_hours_studied.png`
-- Printed summary statistics and key findings in the terminal
+```bash
+python notebooks/analysis.py --refresh
+```
 
----
+The source CSV is also available directly from <https://ourworldindata.org/grapher/obesity-vs-gdp.csv>. Refreshing may retrieve revised provider data and therefore change the numerical results.
 
-*Course: CISC7204 — Data Science Portfolio (Practice 09)*
-*Author: HUANG LINJIE (mc64240)*
+### Expected outputs
+
+The script prints the main results and creates:
+
+- `data/processed_country_year.csv`
+- `outputs/annual_correlations.csv`
+- `outputs/regional_summary_2024.csv`
+- `outputs/regional_change_1990_2024.csv`
+- `outputs/country_change_1990_2024.csv`
+- `outputs/summary.json`
+- the three figures in `visualizations/`
+
+## Verification and responsible sharing
+
+The analysis was executed successfully from the repository root on 2 December 2026. The script checks the source schema, ISO-code format, valid indicator ranges, and duplicate country-year rows. The reported 2024 sample count and coefficients were checked against `outputs/annual_correlations.csv`, and the regional statements were checked against `outputs/regional_summary_2024.csv` and `outputs/regional_change_1990_2024.csv`. All visual axes include units where relevant and every figure cites the source. No passwords, API keys, personal data, or restricted datasets are used.
