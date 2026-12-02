@@ -1,0 +1,347 @@
+{
+  "source": "https://ourworldindata.org/grapher/obesity-vs-gdp",
+  "study_period": "1990-2024",
+  "analysis_sample": "Available country-year observations with both indicators and an OWID region",
+  "total_country_year_observations": 6527,
+  "countries_in_2024": 186,
+  "pearson_raw_gdp_2024": 0.204,
+  "pearson_log10_gdp_2024": 0.381,
+  "spearman_2024": 0.428,
+  "pearson_log10_gdp_1990": 0.418,
+  "spearman_1990": 0.63,
+  "countries_in_1990": 182,
+  "highest_median_obesity_region_2024": "Oceania",
+  "highest_median_obesity_pct_2024": 41.62,
+  "lowest_median_obesity_region_2024": "Africa",
+  "lowest_median_obesity_pct_2024": 12.03,
+  "countries_with_both_1990_and_2024": 180,
+  "annual_correlations": [
+    {
+      "year": 1990,
+      "n_countries": 182,
+      "pearson_raw_gdp": 0.2663,
+      "pearson_log10_gdp": 0.4181,
+      "spearman_rank": 0.6298
+    },
+    {
+      "year": 1991,
+      "n_countries": 183,
+      "pearson_raw_gdp": 0.2489,
+      "pearson_log10_gdp": 0.4096,
+      "spearman_rank": 0.6197
+    },
+    {
+      "year": 1992,
+      "n_countries": 183,
+      "pearson_raw_gdp": 0.2498,
+      "pearson_log10_gdp": 0.4119,
+      "spearman_rank": 0.6178
+    },
+    {
+      "year": 1993,
+      "n_countries": 183,
+      "pearson_raw_gdp": 0.2518,
+      "pearson_log10_gdp": 0.4143,
+      "spearman_rank": 0.6162
+    },
+    {
+      "year": 1994,
+      "n_countries": 184,
+      "pearson_raw_gdp": 0.25,
+      "pearson_log10_gdp": 0.4155,
+      "spearman_rank": 0.6035
+    },
+    {
+      "year": 1995,
+      "n_countries": 185,
+      "pearson_raw_gdp": 0.2513,
+      "pearson_log10_gdp": 0.4174,
+      "spearman_rank": 0.5999
+    },
+    {
+      "year": 1996,
+      "n_countries": 185,
+      "pearson_raw_gdp": 0.2537,
+      "pearson_log10_gdp": 0.4161,
+      "spearman_rank": 0.5947
+    },
+    {
+      "year": 1997,
+      "n_countries": 186,
+      "pearson_raw_gdp": 0.2557,
+      "pearson_log10_gdp": 0.4178,
+      "spearman_rank": 0.5924
+    },
+    {
+      "year": 1998,
+      "n_countries": 186,
+      "pearson_raw_gdp": 0.2661,
+      "pearson_log10_gdp": 0.4284,
+      "spearman_rank": 0.5953
+    },
+    {
+      "year": 1999,
+      "n_countries": 186,
+      "pearson_raw_gdp": 0.2656,
+      "pearson_log10_gdp": 0.4306,
+      "spearman_rank": 0.5935
+    },
+    {
+      "year": 2000,
+      "n_countries": 187,
+      "pearson_raw_gdp": 0.2712,
+      "pearson_log10_gdp": 0.4375,
+      "spearman_rank": 0.5942
+    },
+    {
+      "year": 2001,
+      "n_countries": 187,
+      "pearson_raw_gdp": 0.2737,
+      "pearson_log10_gdp": 0.4401,
+      "spearman_rank": 0.587
+    },
+    {
+      "year": 2002,
+      "n_countries": 187,
+      "pearson_raw_gdp": 0.276,
+      "pearson_log10_gdp": 0.4431,
+      "spearman_rank": 0.585
+    },
+    {
+      "year": 2003,
+      "n_countries": 187,
+      "pearson_raw_gdp": 0.2811,
+      "pearson_log10_gdp": 0.4452,
+      "spearman_rank": 0.5817
+    },
+    {
+      "year": 2004,
+      "n_countries": 187,
+      "pearson_raw_gdp": 0.2856,
+      "pearson_log10_gdp": 0.4465,
+      "spearman_rank": 0.5802
+    },
+    {
+      "year": 2005,
+      "n_countries": 187,
+      "pearson_raw_gdp": 0.2905,
+      "pearson_log10_gdp": 0.4489,
+      "spearman_rank": 0.5791
+    },
+    {
+      "year": 2006,
+      "n_countries": 187,
+      "pearson_raw_gdp": 0.2896,
+      "pearson_log10_gdp": 0.4494,
+      "spearman_rank": 0.5729
+    },
+    {
+      "year": 2007,
+      "n_countries": 187,
+      "pearson_raw_gdp": 0.2841,
+      "pearson_log10_gdp": 0.4414,
+      "spearman_rank": 0.5627
+    },
+    {
+      "year": 2008,
+      "n_countries": 187,
+      "pearson_raw_gdp": 0.2868,
+      "pearson_log10_gdp": 0.4436,
+      "spearman_rank": 0.5542
+    },
+    {
+      "year": 2009,
+      "n_countries": 187,
+      "pearson_raw_gdp": 0.2818,
+      "pearson_log10_gdp": 0.4376,
+      "spearman_rank": 0.5471
+    },
+    {
+      "year": 2010,
+      "n_countries": 187,
+      "pearson_raw_gdp": 0.2736,
+      "pearson_log10_gdp": 0.4315,
+      "spearman_rank": 0.5347
+    },
+    {
+      "year": 2011,
+      "n_countries": 187,
+      "pearson_raw_gdp": 0.2713,
+      "pearson_log10_gdp": 0.4315,
+      "spearman_rank": 0.5255
+    },
+    {
+      "year": 2012,
+      "n_countries": 187,
+      "pearson_raw_gdp": 0.2717,
+      "pearson_log10_gdp": 0.4308,
+      "spearman_rank": 0.5213
+    },
+    {
+      "year": 2013,
+      "n_countries": 188,
+      "pearson_raw_gdp": 0.2686,
+      "pearson_log10_gdp": 0.4283,
+      "spearman_rank": 0.5138
+    },
+    {
+      "year": 2014,
+      "n_countries": 188,
+      "pearson_raw_gdp": 0.2634,
+      "pearson_log10_gdp": 0.4236,
+      "spearman_rank": 0.4998
+    },
+    {
+      "year": 2015,
+      "n_countries": 188,
+      "pearson_raw_gdp": 0.2585,
+      "pearson_log10_gdp": 0.4226,
+      "spearman_rank": 0.4954
+    },
+    {
+      "year": 2016,
+      "n_countries": 188,
+      "pearson_raw_gdp": 0.2518,
+      "pearson_log10_gdp": 0.4216,
+      "spearman_rank": 0.4896
+    },
+    {
+      "year": 2017,
+      "n_countries": 188,
+      "pearson_raw_gdp": 0.2439,
+      "pearson_log10_gdp": 0.416,
+      "spearman_rank": 0.4788
+    },
+    {
+      "year": 2018,
+      "n_countries": 188,
+      "pearson_raw_gdp": 0.2384,
+      "pearson_log10_gdp": 0.4095,
+      "spearman_rank": 0.4715
+    },
+    {
+      "year": 2019,
+      "n_countries": 188,
+      "pearson_raw_gdp": 0.2335,
+      "pearson_log10_gdp": 0.4059,
+      "spearman_rank": 0.4647
+    },
+    {
+      "year": 2020,
+      "n_countries": 188,
+      "pearson_raw_gdp": 0.2161,
+      "pearson_log10_gdp": 0.3931,
+      "spearman_rank": 0.4515
+    },
+    {
+      "year": 2021,
+      "n_countries": 188,
+      "pearson_raw_gdp": 0.2084,
+      "pearson_log10_gdp": 0.3892,
+      "spearman_rank": 0.443
+    },
+    {
+      "year": 2022,
+      "n_countries": 188,
+      "pearson_raw_gdp": 0.2074,
+      "pearson_log10_gdp": 0.384,
+      "spearman_rank": 0.4378
+    },
+    {
+      "year": 2023,
+      "n_countries": 187,
+      "pearson_raw_gdp": 0.2106,
+      "pearson_log10_gdp": 0.3872,
+      "spearman_rank": 0.4363
+    },
+    {
+      "year": 2024,
+      "n_countries": 186,
+      "pearson_raw_gdp": 0.2037,
+      "pearson_log10_gdp": 0.3807,
+      "spearman_rank": 0.4281
+    }
+  ],
+  "regional_summary_2024": [
+    {
+      "region": "Africa",
+      "countries": 52,
+      "mean_obesity_pct": 14.752,
+      "median_obesity_pct": 12.028,
+      "median_gdp_per_capita_2021_ppp": 4247.08
+    },
+    {
+      "region": "Asia",
+      "countries": 44,
+      "mean_obesity_pct": 21.447,
+      "median_obesity_pct": 21.993,
+      "median_gdp_per_capita_2021_ppp": 17163.392
+    },
+    {
+      "region": "Europe",
+      "countries": 41,
+      "mean_obesity_pct": 24.893,
+      "median_obesity_pct": 25.049,
+      "median_gdp_per_capita_2021_ppp": 47972.53
+    },
+    {
+      "region": "North America",
+      "countries": 24,
+      "mean_obesity_pct": 34.827,
+      "median_obesity_pct": 34.916,
+      "median_gdp_per_capita_2021_ppp": 23100.12
+    },
+    {
+      "region": "Oceania",
+      "countries": 14,
+      "mean_obesity_pct": 44.526,
+      "median_obesity_pct": 41.617,
+      "median_gdp_per_capita_2021_ppp": 7208.928
+    },
+    {
+      "region": "South America",
+      "countries": 11,
+      "mean_obesity_pct": 32.094,
+      "median_obesity_pct": 30.767,
+      "median_gdp_per_capita_2021_ppp": 19179.102
+    }
+  ],
+  "regional_change": [
+    {
+      "region": "Africa",
+      "median_obesity_1990_pct": 2.254,
+      "median_obesity_2024_pct": 12.028,
+      "median_change_percentage_points": 9.774
+    },
+    {
+      "region": "Asia",
+      "median_obesity_1990_pct": 6.647,
+      "median_obesity_2024_pct": 21.993,
+      "median_change_percentage_points": 15.346
+    },
+    {
+      "region": "Europe",
+      "median_obesity_1990_pct": 13.536,
+      "median_obesity_2024_pct": 25.049,
+      "median_change_percentage_points": 11.513
+    },
+    {
+      "region": "North America",
+      "median_obesity_1990_pct": 11.261,
+      "median_obesity_2024_pct": 34.916,
+      "median_change_percentage_points": 23.655
+    },
+    {
+      "region": "Oceania",
+      "median_obesity_1990_pct": 30.875,
+      "median_obesity_2024_pct": 41.617,
+      "median_change_percentage_points": 10.742
+    },
+    {
+      "region": "South America",
+      "median_obesity_1990_pct": 8.474,
+      "median_obesity_2024_pct": 30.767,
+      "median_change_percentage_points": 22.293
+    }
+  ]
+}
